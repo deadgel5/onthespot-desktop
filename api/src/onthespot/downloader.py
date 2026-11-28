@@ -827,12 +827,12 @@ class DownloadWorker:
             if config.get("raw_media_download"):
                 final_path = final_file_path + (temp_file_format if temp_file_format else ".mp3")
                 force_bitrate = False
-            elif target_format == temp_file_format.strip("."):
-                if str(target_bitrate) == str(temp_file_bitrate).strip("k"):
+            elif not target_format or target_format == temp_file_format.strip("."):
+                if not target_format or str(target_bitrate) == str(temp_file_bitrate).strip("k"):
                     force_bitrate = False
                 else:
                     force_bitrate = True
-                final_path = final_file_path + temp_file_format
+                final_path = final_file_path + (temp_file_format if temp_file_format else ".mp3")
 
             else:
                 final_path = final_file_path + "." + target_format
